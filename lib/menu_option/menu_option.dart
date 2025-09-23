@@ -3,6 +3,7 @@ import 'package:n8n_test/counter_demo/counter_demo_view.dart';
 import 'package:n8n_test/counter_demo/counter_demo_vm.dart';
 import 'package:n8n_test/menu_option/widgets/option_item.dart';
 import 'package:n8n_test/send_image_n8n/send_image_view.dart';
+import 'package:n8n_test/send_image_n8n/send_image_vm.dart';
 import 'package:provider/provider.dart';
 
 class MenuOption extends StatelessWidget {
@@ -31,7 +32,12 @@ class MenuOption extends StatelessWidget {
         tooltip: "Try this",
         onPressed: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => SendImageView()),
+          MaterialPageRoute(
+            builder: (context) => ChangeNotifierProvider(
+              create: (context) => SendImageVm(),
+              child: SendImageView(),
+            ),
+          ),
         ),
       ),
     ];
