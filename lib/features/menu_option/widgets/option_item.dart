@@ -15,10 +15,11 @@ class OptionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       alignment: Alignment(0, 0),
       decoration: BoxDecoration(
-        border: BoxBorder.all(color: Colors.black, width: 1),
+        border: BoxBorder.all(color: colorScheme.onSurface, width: 1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(

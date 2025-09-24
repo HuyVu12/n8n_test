@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 class MyFileTile extends StatelessWidget {
   PlatformFile? file;
-  MyFileTile({super.key, required this.file});
+  void Function()? onSelectRemove;
+  MyFileTile({super.key, required this.file, required this.onSelectRemove});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class MyFileTile extends StatelessWidget {
             leading: Icon(Icons.file_present_rounded, size: 30),
             subtitle: Text('Path: ${file!.path}\nSize: ${file!.size} bytes'),
             trailing: IconButton(
-              onPressed: () {},
+              onPressed: onSelectRemove,
               icon: Icon(Icons.delete, size: 30),
             ),
           );

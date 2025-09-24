@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:n8n_test/counter_demo/counter_demo_view.dart';
-import 'package:n8n_test/counter_demo/counter_demo_vm.dart';
-import 'package:n8n_test/menu_option/widgets/option_item.dart';
-import 'package:n8n_test/send_image_n8n/send_image_view.dart';
-import 'package:n8n_test/send_image_n8n/send_image_vm.dart';
+import 'package:n8n_test/features/counter_demo/counter_demo_view.dart';
+import 'package:n8n_test/features/counter_demo/counter_demo_vm.dart';
+import 'package:n8n_test/features/menu_option/widgets/option_item.dart';
+import 'package:n8n_test/features/send_image_n8n/send_image_view.dart';
+import 'package:n8n_test/features/send_image_n8n/send_image_vm.dart';
+import 'package:n8n_test/features/settings_option/settings_options_view.dart';
 import 'package:provider/provider.dart';
 
 class MenuOption extends StatelessWidget {
@@ -12,6 +13,20 @@ class MenuOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var optionItems = [
+      OptionItem(
+        icon: Icon(Icons.settings),
+        text: "Settings",
+        tooltip: "Try this",
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ChangeNotifierProvider(
+              create: (context) => CounterDemoVm(),
+              child: SettingsOptionsView(),
+            ),
+          ),
+        ),
+      ),
       OptionItem(
         icon: Icon(Icons.plus_one),
         text: "Counter demo",

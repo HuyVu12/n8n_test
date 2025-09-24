@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:n8n_test/counter_demo/counter_demo_vm.dart';
+import 'package:n8n_test/features/counter_demo/counter_demo_vm.dart';
 import 'package:provider/provider.dart';
 
 class CounterDemoView extends StatelessWidget {
