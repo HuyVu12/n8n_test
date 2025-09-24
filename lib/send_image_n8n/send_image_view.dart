@@ -1,6 +1,6 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:n8n_test/send_image_n8n/send_image_vm.dart';
+import 'package:n8n_test/send_image_n8n/widgets/my_file_tile.dart';
 import 'package:provider/provider.dart';
 
 class SendImageView extends StatefulWidget {
@@ -22,7 +22,12 @@ class _SendImageViewState extends State<SendImageView> {
         },
         child: Icon(Icons.file_upload_outlined),
       ),
-      body: Center(child: Text("Hello World!")),
+      body: Column(
+        children: [
+          MyFileTile(file: vm.selectedFile),
+          Divider(indent: 50, endIndent: 50, height: 40),
+        ],
+      ),
     );
   }
 }
